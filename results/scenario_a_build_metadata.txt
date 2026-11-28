@@ -12,3 +12,17 @@ a91979d2871d2a577923ed9173f212abc1bdbe70d408545b9e1aec10835413c1  scenario_a_cpu
 
 Binary information:
 scenario_a_cpu: ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (GNU/Linux), statically linked, BuildID[sha1]=c58d31a5ff8055e242414067b9e2fdbcdc086ead, for GNU/Linux 4.15.0, not stripped
+
+Reproducibility verification:
+The Scenario A executable was rebuilt using the recorded GCC 15.2.0
+compiler and the documented -O2 -static -march=rv64gc -mabi=lp64d
+flags. The rebuilt executable was compared byte-for-byte with the
+archived original using cmp.
+
+Result: IDENTICAL
+
+Rebuilt executable SHA-256:
+a91979d2871d2a577923ed9173f212abc1bdbe70d408545b9e1aec10835413c1
+
+The rebuilt executable and archived original had identical SHA-256
+values, confirming reproducibility of this recorded build.

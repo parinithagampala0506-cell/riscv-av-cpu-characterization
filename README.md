@@ -132,6 +132,40 @@ The instruction-commit statistics show higher average retirement throughput for 
 
 Although O3 4-wide records more ROB-full and queue-full events, it achieves higher average retirement throughput. Branch-misprediction counts are nearly identical between the two configurations, suggesting that differences in branch prediction do not explain the observed performance improvement. These counters describe execution behaviour but do not establish a single cause for all pipeline stalls.
 
+### Instruction Mix
+
+The `committedInstType` statistics show that integer ALU instructions
+account for 75.77% of the four reported instruction classes in Scenario A
+and 78.60% in Scenario B. The corresponding instruction-class counts and
+percentages for integer multiplication, memory reads, and memory writes
+are documented in `EXPERIMENT_METADATA.md`. These are synthetic
+CNN-inspired CPU workloads, not production neural-network models.
+
+### Branch-Prediction Behaviour
+
+Branch predictor statistics were collected for all five primary CPU
+configurations. The predictor misprediction rates are 0.1052% and
+0.1045% for Scenario A MinorCPU and O3 4-wide, respectively. For
+Scenario B, the rates are 0.0773% for MinorCPU, O3 2-wide, and O3
+4-wide. The predictor misprediction counter is distinct from the O3
+commit misprediction counter; detailed counts are provided in
+`EXPERIMENT_METADATA.md`.
+
+### L1 Instruction-Cache Latency Sensitivity
+
+A separate Scenario B O3 4-wide experiment changed the L1 instruction
+cache tag, data, and response latencies together from 2 cycles to
+1 cycle. The I-cache wait-response counter decreased from 270,036,909
+to 468,036 cycles, while simulated execution time decreased from
+1.117269 s to 0.848848 s and IPC increased from 2.359893 to 3.106133.
+All six workload checksums remained identical.
+
+This is a latency-sensitivity experiment: because all three L1I latency
+parameters were changed together, their individual contributions cannot
+be isolated. The result does not establish a physical hardware bottleneck.
+The configuration, statistics, output, metadata, and experiment script
+are archived under `results/scenario_b_o3_4wide_icache1/`.
+
 ## 7. Repository Contents
 
 Important experiment files include:
@@ -147,6 +181,8 @@ Important experiment files include:
 - `results/scenario_b_cpu_o3_4wide_stdout.txt` – Scenario B O3 4-wide checksums and completion output.
 - `results/scenario_a_build_metadata.txt` – Scenario A compiler and build information.
 - `results/scenario_b_o2/build/scenario_b_o2_build_metadata.txt` – Scenario B reproducible build information.
+- `results/scenario_b_o3_4wide_icache1/EXPERIMENT_METADATA.txt` – Scenario B O3 4-wide L1 instruction-cache latency sensitivity experiment.
+- `results/scenario_b_o3_4wide_icache1/av_cpu_run_icache1.py` – Separate gem5 configuration script for the 1-cycle L1I experiment.
 - `EXPERIMENT_METADATA.md` – Recorded experiment metadata and documentation.
 
 The repository also contains other workload sources, simulation outputs, and supporting experiment files.
@@ -163,9 +199,11 @@ The repository also contains other workload sources, simulation outputs, and sup
 
 ## 9. Reproducibility
 
-The repository provides workload source code, simulation configuration files, and retained result files for inspection.
+The repository provides workload source code, simulation configuration files, build metadata, and retained result files for inspection.
 
-For reproduction, use the documented simulator environment and ensure that the workload source and gem5 configuration correspond to the experiment being repeated.
+The Scenario A executable was rebuilt using its recorded compiler and flags and matched the archived binary byte-for-byte. The Scenario B archived executable was also rebuilt using the documented GCC 15.2.0 `-O2` command and matched the retained original executable. Scenario B reruns reproduced the recorded statistics and checksums across all three CPU configurations. The original Scenario B optimization flags could not be independently recovered; the reproducibility record therefore describes the verified archived `-O2` build, not proof of the historical original flags.
+
+For reproduction, use the documented simulator environment and ensure that the workload source and gem5 configuration correspond to the experiment being repeated. Detailed build and experiment records are provided in `EXPERIMENT_METADATA.md` and the relevant result directories.
 
 ## 10. Repository
 

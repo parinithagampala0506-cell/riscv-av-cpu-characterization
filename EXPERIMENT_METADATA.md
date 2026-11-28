@@ -124,3 +124,51 @@ The wider O3 configuration records more ROB-full, IQ-full, and SQ-full events. H
 - Higher O3 D-cache demand-miss counts are mainly associated with MSHR hits, not a corresponding increase in new MSHR misses.
 - Similar L2 demand-miss rates and nearly identical O3 branch-misprediction counts should be considered when interpreting the performance results.
 - The statistics characterize this synthetic CNN-inspired workload under the recorded gem5 configuration. They should not be generalized to all workloads or physical processors.
+
+## Instruction Mix
+
+The following instruction-class counts were collected from the
+`committedInstType` statistics. The counts are identical across CPU
+configurations within each scenario because the same workload binary
+is used for each configuration.
+
+| Scenario | Instruction class | Count | Percentage |
+|---|---|---:|---:|
+| A | IntAlu | 46,608,140 | 75.77% |
+| A | IntMult | 3,423,087 | 5.56% |
+| A | MemRead | 9,317,841 | 15.15% |
+| A | MemWrite | 2,164,053 | 3.52% |
+| B | IntAlu | 2,072,477,864 | 78.60% |
+| B | IntMult | 132,381,774 | 5.02% |
+| B | MemRead | 353,894,863 | 13.42% |
+| B | MemWrite | 77,879,093 | 2.95% |
+
+These percentages are calculated from the sum of the four listed
+instruction classes for each scenario. The `committedInstType`
+MemRead and MemWrite class counts are not identical to the separate
+load and store instruction counters. They are retained as distinct
+statistics and should not be treated as interchangeable.
+
+## Branch-Prediction Statistics Across the Primary Configurations
+
+The following values are from the gem5 branch predictor statistics.
+The misprediction rate is calculated as
+`mispredicted_0::total / committed_0::total * 100`.
+
+| Scenario | CPU configuration | Committed branches | Predictor mispredictions | Misprediction rate |
+|---|---|---:|---:|---:|
+| A | MinorCPU | 14,521,989 | 15,275 | 0.1052% |
+| A | O3 4-wide | 14,521,784 | 15,172 | 0.1045% |
+| B | MinorCPU | 586,997,719 | 453,751 | 0.0773% |
+| B | O3 2-wide | 586,997,541 | 453,682 | 0.0773% |
+| B | O3 4-wide | 586,997,541 | 453,669 | 0.0773% |
+
+The branch predictor misprediction counter
+(`branchPred.mispredicted_0::total`) is distinct from the O3 commit
+counter (`commit.branchMispredicts`). The two counters are therefore
+reported separately and should not be substituted for one another.
+
+The branch-prediction statistics are similar across the compared
+configurations within each scenario. These results do not, by
+themselves, establish branch prediction as the cause of the observed
+execution-time differences.
