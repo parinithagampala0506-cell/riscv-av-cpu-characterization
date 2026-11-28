@@ -1,0 +1,66 @@
+Scenario B: O3 4-wide with 1-cycle L1 instruction-cache latency
+================================================================
+
+Purpose:
+Investigate the effect of L1 instruction-cache response latency on
+Scenario B O3 4-wide CPU performance and fetch wait-response cycles.
+
+Baseline:
+- CPU: O3 4-wide
+- L1 instruction cache: 32 KiB, 2-way
+- L1 instruction-cache tag latency: 2 cycles
+- L1 instruction-cache data latency: 2 cycles
+- L1 instruction-cache response latency: 2 cycles
+- L1 data cache: 32 KiB
+- L2 cache: 256 KiB
+- Clock: 1 GHz
+
+Experimental configuration:
+- CPU: O3 4-wide
+- L1 instruction cache: 32 KiB, 2-way
+- L1 instruction-cache tag latency: 1 cycle
+- L1 instruction-cache data latency: 1 cycle
+- L1 instruction-cache response latency: 1 cycle
+- L1 data cache: unchanged
+- L2 cache: unchanged
+- Clock: 1 GHz
+
+Only the three L1 instruction-cache latency parameters were changed.
+The experiment used a separate gem5 configuration script:
+av_cpu_run_icache1.py
+
+Results:
+Metric                         Baseline       1-cycle L1I
+Simulated time (s)             1.117269       0.848848
+CPU cycles                     1117268616     848847731
+CPI                            0.423748       0.321944
+IPC                            2.359893       3.106133
+I-cache wait-response cycles   270036909      468036
+I-cache accesses                269577659      270038843
+I-cache hits                    269577012      270038183
+I-cache misses                  647            660
+
+Workload validation:
+All six Scenario B convolution-layer checksums matched the baseline:
+-628222, -269422, 77367, -50884, 1385, -4145
+
+Interpretation:
+The I-cache wait-response counter measures cycles during which
+instruction fetch waits for an I-cache response. It is not a cache
+miss counter. The baseline has a very low I-cache miss rate, yet a
+large wait-response count. Reducing all three L1I latency parameters
+from 2 to 1 cycle reduced wait-response cycles substantially and
+improved simulated execution time.
+
+Limitations:
+- Tag, data, and response latency were changed together.
+- This experiment cannot isolate the contribution of each parameter.
+- It is a controlled simulation sensitivity experiment, not proof
+  of a real-hardware bottleneck.
+- The experimental result is supplementary and does not replace
+  the baseline CPU comparison.
+
+gem5:
+- Version: 25.1.0.1
+- CPU model: O3 4-wide
+- Workload: Scenario B CPU-only
