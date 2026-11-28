@@ -143,6 +143,7 @@ Important experiment files include:
 - `results/scenario_b_cpu_o3_4wide_stats.txt` – Scenario B O3 4-wide statistics.
 - `results/scenario_b_cpu_minor_stdout.txt` – Scenario B MinorCPU checksums and completion output.
 - `results/scenario_b_cpu_o3_2wide_stdout.txt` – Scenario B O3 2-wide checksums and completion output.
+- `results/scenario_b_cpu_o3_2wide_legacy_stdout.txt` – Retained legacy O3 2-wide checksum output; kept for historical reference.
 - `results/scenario_b_cpu_o3_4wide_stdout.txt` – Scenario B O3 4-wide checksums and completion output.
 - `results/scenario_a_build_metadata.txt` – Scenario A compiler and build information.
 - `results/scenario_b_o2/build/scenario_b_o2_build_metadata.txt` – Scenario B reproducible build information.
